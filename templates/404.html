@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 — Lost Signal{% endblock %}
+
+{% block content %}
+<div class="sf-error-page">
+    <div class="sf-error-code">404</div>
+    <p class="sf-error-message">Lost your way? This title doesn't seem to exist.</p>
+    <a href="{{ url_for('index') }}" class="btn sf-btn sf-btn-primary px-4 py-2">Back to Home</a>
+</div>
+{% endblock %}

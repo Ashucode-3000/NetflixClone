@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}StreamFlix — Unlimited Movies & Shows{% endblock %}
+
+{% block content %}
+
+{% if featured %}
+<section class="sf-hero" style="background-image: url('{{ url_for('static', filename='banners/' + featured.banner) }}');">
+    <div class="sf-hero-content">
+        <h1 class="sf-hero-title">{{ featured.title }}</h1>
+        <div class="sf-hero-meta">
+            <span class="sf-badge-match">{{ (featured.rating * 10)|int }}% Match</span>
+            <span>{{ featured.year }}</span>
+            <span>{{ featured.duration }}</span>
+            <span class="border px-2 rounded" style="font-size:0.75rem;">{{ featured.language }}</span>
+        </div>
+        <p class="sf-hero-desc">{{ featured.description }}</p>
+        <div class="sf-hero-buttons">
+            <a href="{{ url_for('watch', movie_id=featured.id) }}" class="btn sf-btn-play"><i class="fa-solid fa-play me-2"></i>Play</a>
+            <a href="{{ url_for('movie_detail', movie_id=featured.id) }}" class="btn sf-btn-info"><i class="fa-solid fa-circle-info me-2"></i>More Info</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="sf-row-section">
+    {% for row in rows %}
+        {% include "_movie_row.html" %}
+    {% endfor %}
+
+    {% if not rows %}
+    <div class="sf-empty-state">
+        <i class="fa-solid fa-film"></i>
+        <p>No movies available yet. Please check back soon.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

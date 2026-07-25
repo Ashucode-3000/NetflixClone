@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-auth-page">
+    <div class="sf-glass-panel sf-auth-card">
+        <h1 class="sf-auth-title">Create Account</h1>
+        <form method="post" action="{{ url_for('register') }}">
+            <div class="mb-3">
+                <input type="text" class="form-control sf-form-control" name="username"
+                       placeholder="Username" required autofocus minlength="3" maxlength="80">
+            </div>
+            <div class="mb-3">
+                <input type="email" class="form-control sf-form-control" name="email"
+                       placeholder="Email" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control sf-form-control" name="password"
+                       placeholder="Password (min. 6 characters)" required minlength="6">
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control sf-form-control" name="confirm_password"
+                       placeholder="Confirm Password" required minlength="6">
+            </div>
+            <button type="submit" class="btn sf-btn sf-btn-primary w-100 py-2">Sign Up</button>
+        </form>
+        <p class="sf-auth-switch">
+            Already have an account? <a href="{{ url_for('login') }}">Sign in</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}

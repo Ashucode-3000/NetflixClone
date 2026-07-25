@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}500 — Something Went Wrong{% endblock %}
+
+{% block content %}
+<div class="sf-error-page">
+    <div class="sf-error-code">500</div>
+    <p class="sf-error-message">Something went wrong on our end. Our engineers have been notified.</p>
+    <a href="{{ url_for('index') }}" class="btn sf-btn sf-btn-primary px-4 py-2">Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Contact — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap" style="max-width:640px;">
+    <h1 class="sf-page-title">Contact Us</h1>
+    <div class="sf-glass-panel">
+        <form method="post" action="{{ url_for('contact') }}">
+            <div class="mb-3">
+                <label class="form-label" style="color:var(--sf-gray-light);">Name</label>
+                <input type="text" class="form-control sf-form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" style="color:var(--sf-gray-light);">Email</label>
+                <input type="email" class="form-control sf-form-control" name="email" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" style="color:var(--sf-gray-light);">Message</label>
+                <textarea class="form-control sf-form-control" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn sf-btn sf-btn-primary w-100 py-2">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

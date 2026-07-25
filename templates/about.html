@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}About — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    <h1 class="sf-page-title">About StreamFlix</h1>
+
+    <div class="sf-glass-panel mb-4">
+        <h5><i class="fa-solid fa-film me-2" style="color:var(--sf-red);"></i>Who We Are</h5>
+        <p style="color:#ddd; line-height:1.7;">
+            StreamFlix is a demo streaming platform built to showcase a full-featured, Netflix-inspired
+            movie experience — complete with personalized watchlists, viewing history, and a rich catalog
+            spanning every genre from action to animation. This project was built with Flask, SQLAlchemy,
+            and Bootstrap 5 as an educational showcase and is not affiliated with any commercial streaming service.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="sf-glass-panel h-100">
+                <i class="fa-solid fa-tv fa-2x mb-3" style="color:var(--sf-red);"></i>
+                <h6>Watch Anywhere</h6>
+                <p style="color:var(--sf-gray-light); font-size:0.9rem;">Stream on any device with a responsive player built for desktop, tablet, and mobile.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sf-glass-panel h-100">
+                <i class="fa-solid fa-list-check fa-2x mb-3" style="color:var(--sf-red);"></i>
+                <h6>Personalized Lists</h6>
+                <p style="color:var(--sf-gray-light); font-size:0.9rem;">Build your own watchlist and favorites, and pick up right where you left off.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sf-glass-panel h-100">
+                <i class="fa-solid fa-shield-halved fa-2x mb-3" style="color:var(--sf-red);"></i>
+                <h6>Secure by Design</h6>
+                <p style="color:var(--sf-gray-light); font-size:0.9rem;">Passwords are hashed and every sensitive route is protected behind authentication.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

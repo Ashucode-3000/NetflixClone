@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}403 — Forbidden{% endblock %}
+
+{% block content %}
+<div class="sf-error-page">
+    <div class="sf-error-code">403</div>
+    <p class="sf-error-message">You don't have permission to access this page.</p>
+    <a href="{{ url_for('index') }}" class="btn sf-btn sf-btn-primary px-4 py-2">Back to Home</a>
+</div>
+{% endblock %}

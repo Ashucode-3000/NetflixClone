@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <defs>
+    <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#3a0d0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#pg)"/>
+  <g fill="#e50914" opacity="0.85">
+    <polygon points="130,190 130,260 190,225"/>
+  </g>
+  <circle cx="150" cy="225" r="55" fill="none" stroke="#e50914" stroke-width="4" opacity="0.6"/>
+  <text x="150" y="330" font-family="Arial, sans-serif" font-size="16" fill="#9a9a9a" text-anchor="middle">STREAMFLIX</text>
+</svg>

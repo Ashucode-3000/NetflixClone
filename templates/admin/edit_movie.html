@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ movie.title }} — StreamFlix Admin{% endblock %}
+
+{% block content %}
+<div class="sf-admin-wrap">
+    <h1 class="sf-page-title">Edit Movie</h1>
+    <div class="sf-glass-panel">
+        <div class="mb-4 d-flex gap-3 align-items-center">
+            <img src="{{ url_for('static', filename='posters/' + movie.poster) }}" class="sf-admin-thumb"
+                 style="width:70px; height:100px;" alt="{{ movie.title }}"
+                 onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+            <div>
+                <h5 class="mb-0">{{ movie.title }}</h5>
+                <small style="color:var(--sf-gray);">Movie ID: {{ movie.id }}</small>
+            </div>
+        </div>
+
+        <form method="post" action="{{ url_for('admin_edit_movie', movie_id=movie.id) }}" enctype="multipart/form-data">
+            {% include "admin/_movie_form.html" %}
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn sf-btn sf-btn-primary px-4">
+                    <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                </button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn sf-btn sf-btn-outline px-4">Cancel</a>
+                <form action="{{ url_for('admin_delete_movie', movie_id=movie.id) }}" method="post"
+                      onsubmit="return confirm('Delete &quot;{{ movie.title }}&quot;? This cannot be undone.');" class="ms-auto">
+                    <button type="submit" class="btn sf-btn sf-btn-outline px-4" style="border-color:var(--sf-red); color:var(--sf-red);">
+                        <i class="fa-solid fa-trash me-2"></i>Delete Movie
+                    </button>
+                </form>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

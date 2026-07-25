@@ -1,0 +1,26 @@
+{# Reusable movie card for horizontal rows. Expects `movie` in context. #}
+<div class="sf-card" onclick="window.location.href='{{ url_for('movie_detail', movie_id=movie.id) }}'">
+    <img src="{{ url_for('static', filename='posters/' + movie.poster) }}"
+         alt="{{ movie.title }}"
+         onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+    <div class="sf-card-info">
+        <div class="sf-card-controls">
+            <a href="{{ url_for('watch', movie_id=movie.id) }}" class="sf-card-icon-btn" title="Play" onclick="event.stopPropagation()">
+                <i class="fa-solid fa-play"></i>
+            </a>
+            {% if current_user.is_authenticated %}
+            <form action="{{ url_for('add_to_watchlist', movie_id=movie.id) }}" method="post" onclick="event.stopPropagation()">
+                <button type="submit" class="sf-card-icon-btn" title="Add to Watchlist">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        <div class="sf-card-title">{{ movie.title }}</div>
+        <div class="sf-card-meta">
+            <span>{{ movie.year }}</span>
+            <span>&bull;</span>
+            <span><i class="fa-solid fa-star" style="color:#f1c40f;"></i> {{ "%.1f"|format(movie.rating) }}</span>
+        </div>
+    </div>
+</div>

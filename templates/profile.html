@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}My Profile — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-profile-wrap">
+    <div class="sf-glass-panel">
+        <div class="sf-profile-header">
+            <img class="sf-profile-avatar"
+                 src="{{ url_for('static', filename='uploads/' + user.profile_pic) if user.profile_pic != 'default.png' else url_for('static', filename='img/default_avatar.svg') }}"
+                 alt="{{ user.username }}" onerror="this.src='{{ url_for('static', filename='img/default_avatar.svg') }}'">
+            <div>
+                <div class="sf-profile-name">
+                    {{ user.username }}
+                    {% if user.is_admin %}<span class="sf-admin-badge">ADMIN</span>{% endif %}
+                </div>
+                <div class="sf-profile-email">{{ user.email }}</div>
+            </div>
+        </div>
+
+        <div class="sf-profile-actions">
+            <a href="{{ url_for('edit_profile') }}" class="btn sf-btn sf-btn-primary">
+                <i class="fa-solid fa-pen me-2"></i>Edit Profile
+            </a>
+            <a href="{{ url_for('watchlist') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-bookmark me-2"></i>Watchlist
+            </a>
+            <a href="{{ url_for('continue_watching') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-play me-2"></i>Continue Watching
+            </a>
+            <a href="{{ url_for('favorites') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-heart me-2"></i>Favorites
+            </a>
+            <a href="{{ url_for('history') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-clock-rotate-left me-2"></i>History
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

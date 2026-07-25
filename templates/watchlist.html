@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+{% block title %}My List — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    <h1 class="sf-page-title">My List</h1>
+    {{ macros.poster_grid(movies, 'fa-bookmark', "Your watchlist is empty. Add movies you'd like to watch later.") }}
+</div>
+{% endblock %}

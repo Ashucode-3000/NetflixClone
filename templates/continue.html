@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Continue Watching — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    <h1 class="sf-page-title">Continue Watching</h1>
+
+    {% if items %}
+    <div class="sf-poster-grid">
+        {% for item in items %}
+        <a href="{{ url_for('watch', movie_id=item.movie.id) }}" class="sf-poster-card text-decoration-none text-white">
+            <div style="position:relative;">
+                <img src="{{ url_for('static', filename='posters/' + item.movie.poster) }}" alt="{{ item.movie.title }}"
+                     onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+                <div style="position:absolute; bottom:0; left:0; right:0; height:5px; background:rgba(0,0,0,0.5);">
+                    <div style="height:100%; width:{{ item.progress }}%; background-color: var(--sf-red);"></div>
+                </div>
+            </div>
+            <div class="sf-poster-card-body">
+                <div class="sf-poster-card-title">{{ item.movie.title }}</div>
+                <div class="sf-poster-card-meta">{{ item.progress }}% watched</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="sf-empty-state">
+        <i class="fa-solid fa-play"></i>
+        <p>Nothing in progress. Start watching something new!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

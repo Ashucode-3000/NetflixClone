@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sign In — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-auth-page">
+    <div class="sf-glass-panel sf-auth-card">
+        <h1 class="sf-auth-title">Sign In</h1>
+        <form method="post" action="{{ url_for('login') }}">
+            <div class="mb-3">
+                <input type="text" class="form-control sf-form-control" name="username"
+                       placeholder="Username or Email" required autofocus>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control sf-form-control" name="password"
+                       placeholder="Password" required>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="remember" id="rememberMe">
+                <label class="form-check-label" for="rememberMe" style="color:var(--sf-gray-light); font-size:0.9rem;">
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="btn sf-btn sf-btn-primary w-100 py-2">Sign In</button>
+        </form>
+        <p class="sf-auth-switch">
+            New to StreamFlix? <a href="{{ url_for('register') }}">Sign up now</a>.
+        </p>
+        <p class="sf-auth-switch" style="font-size:0.78rem; opacity:0.7;">
+            Demo admin account — username: <code>admin</code>, password: <code>admin123</code>
+        </p>
+    </div>
+</div>
+{% endblock %}

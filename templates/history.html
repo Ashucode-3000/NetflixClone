@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Watch History — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    <h1 class="sf-page-title">Watch History</h1>
+
+    {% if items %}
+    <div class="table-responsive sf-glass-panel">
+        <table class="table sf-admin-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Genre</th>
+                    <th>Watched On</th>
+                    <th>Progress</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td class="d-flex align-items-center gap-2">
+                        <img src="{{ url_for('static', filename='posters/' + item.movie.poster) }}"
+                             class="sf-admin-thumb" alt="{{ item.movie.title }}"
+                             onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+                        <a href="{{ url_for('movie_detail', movie_id=item.movie.id) }}">{{ item.movie.title }}</a>
+                    </td>
+                    <td>{{ item.movie.genre }}</td>
+                    <td>{{ item.timestamp.strftime('%b %d, %Y %H:%M') }}</td>
+                    <td style="min-width:120px;">
+                        <div class="progress" style="height:6px; background-color:#333;">
+                            <div class="progress-bar" style="width:{{ item.progress }}%; background-color: var(--sf-red);"></div>
+                        </div>
+                        <small style="color:var(--sf-gray);">{{ item.progress }}%</small>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('watch', movie_id=item.movie.id) }}" class="btn sf-btn sf-btn-outline btn-sm">
+                            <i class="fa-solid fa-play"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="sf-empty-state">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <p>You haven't watched anything yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

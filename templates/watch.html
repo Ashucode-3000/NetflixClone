@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Watching: {{ movie.title }} — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-watch-wrap">
+    <div class="sf-player-wrap">
+        <video id="sfPlayer" data-movie-id="{{ movie.id }}" controls autoplay
+               poster="{{ url_for('static', filename='banners/' + movie.banner) }}">
+            <source src="{{ url_for('static', filename='videos/' + movie.video) }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <h1 class="sf-watch-title">{{ movie.title }}</h1>
+    <div class="sf-detail-meta mb-3">
+        <span>{{ movie.year }}</span>
+        <span>{{ movie.duration }}</span>
+        <span>{{ movie.language }}</span>
+        <span class="badge bg-secondary">{{ movie.genre }}</span>
+    </div>
+    <p class="sf-detail-desc">{{ movie.description }}</p>
+
+    <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="btn sf-btn sf-btn-outline mb-4">
+        <i class="fa-solid fa-circle-info me-2"></i>Movie Details
+    </a>
+
+    {% if suggestions %}
+    <div class="sf-suggestion-row">
+        <h2 class="sf-row-title" style="margin-left:0;">Up Next</h2>
+        <div class="sf-row-wrapper" style="padding:0;">
+            <div class="sf-row-track">
+                {% for movie in suggestions %}
+                    {% include "_movie_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

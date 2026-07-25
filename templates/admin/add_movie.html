@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Movie — StreamFlix Admin{% endblock %}
+
+{% block content %}
+<div class="sf-admin-wrap">
+    <h1 class="sf-page-title">Add New Movie</h1>
+    <div class="sf-glass-panel">
+        <form method="post" action="{{ url_for('admin_add_movie') }}" enctype="multipart/form-data">
+            {% set movie = none %}
+            {% include "admin/_movie_form.html" %}
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn sf-btn sf-btn-primary px-4">
+                    <i class="fa-solid fa-plus me-2"></i>Add Movie
+                </button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn sf-btn sf-btn-outline px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

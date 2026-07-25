@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-admin-wrap">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h1 class="sf-page-title mb-0">Admin Dashboard</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('admin_add_movie') }}" class="btn sf-btn sf-btn-primary">
+                <i class="fa-solid fa-plus me-2"></i>Add Movie
+            </a>
+            <a href="{{ url_for('admin_users') }}" class="btn sf-btn sf-btn-outline">
+                <i class="fa-solid fa-users me-2"></i>Manage Users
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="sf-glass-panel sf-stat-card">
+                <div class="sf-stat-number">{{ stats.movies_count }}</div>
+                <div class="sf-stat-label">Movies</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sf-glass-panel sf-stat-card">
+                <div class="sf-stat-number">{{ stats.users_count }}</div>
+                <div class="sf-stat-label">Users</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sf-glass-panel sf-stat-card">
+                <div class="sf-stat-number">{{ stats.watchlist_count }}</div>
+                <div class="sf-stat-label">Watchlist Entries</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="sf-glass-panel sf-stat-card">
+                <div class="sf-stat-number">{{ stats.history_count }}</div>
+                <div class="sf-stat-label">History Entries</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sf-glass-panel mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">All Movies</h5>
+            <a href="{{ url_for('admin_add_movie') }}" class="btn sf-btn sf-btn-primary btn-sm">
+                <i class="fa-solid fa-plus me-1"></i>Add New
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table sf-admin-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Poster</th>
+                        <th>Title</th>
+                        <th>Genre</th>
+                        <th>Year</th>
+                        <th>Category</th>
+                        <th>Rating</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movie in recent_movies %}
+                    <tr>
+                        <td>
+                            <img src="{{ url_for('static', filename='posters/' + movie.poster) }}"
+                                 class="sf-admin-thumb" alt="{{ movie.title }}"
+                                 onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+                        </td>
+                        <td>{{ movie.title }}</td>
+                        <td>{{ movie.genre }}</td>
+                        <td>{{ movie.year }}</td>
+                        <td>{{ movie.category }}</td>
+                        <td>{{ "%.1f"|format(movie.rating) }}</td>
+                        <td>
+                            {% if movie.featured %}
+                                <span class="badge" style="background-color:var(--sf-red);">Featured</span>
+                            {% else %}
+                                <form action="{{ url_for('admin_feature_movie', movie_id=movie.id) }}" method="post">
+                                    <button type="submit" class="btn sf-btn sf-btn-outline btn-sm">Set Featured</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('admin_edit_movie', movie_id=movie.id) }}" class="btn sf-btn sf-btn-outline btn-sm">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <form action="{{ url_for('admin_delete_movie', movie_id=movie.id) }}" method="post"
+                                      onsubmit="return confirm('Delete &quot;{{ movie.title }}&quot;? This cannot be undone.');">
+                                    <button type="submit" class="btn sf-btn sf-btn-outline btn-sm" style="border-color:var(--sf-red); color:var(--sf-red);">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-center mt-3" style="color:var(--sf-gray);">
+            Showing {{ recent_movies|length }} most recent movies.
+            <a href="{{ url_for('category', category_name='Recently Added') }}">View full catalog &rarr;</a>
+        </p>
+    </div>
+
+    <div class="sf-glass-panel">
+        <h5 class="mb-3">Recently Registered Users</h5>
+        <div class="table-responsive">
+            <table class="table sf-admin-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in recent_users %}
+                    <tr>
+                        <td>{{ u.username }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.is_admin %}
+                                <span class="badge" style="background-color:var(--sf-red);">Admin</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Member</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{# Reusable horizontal movie row. Expects `row` dict with .name and .movies #}
+<h2 class="sf-row-title">{{ row.name }}</h2>
+<div class="sf-row-wrapper">
+    <button class="sf-row-arrow sf-arrow-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="sf-row-track">
+        {% for movie in row.movies %}
+            {% include "_movie_card.html" %}
+        {% endfor %}
+    </div>
+    <button class="sf-row-arrow sf-arrow-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+</div>

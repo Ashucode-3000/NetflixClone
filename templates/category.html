@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+{% block title %}{{ category_name }} — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    <h1 class="sf-page-title">{{ category_name }}</h1>
+    {{ macros.poster_grid(movies, 'fa-film', "No titles found in this category yet.") }}
+</div>
+{% endblock %}

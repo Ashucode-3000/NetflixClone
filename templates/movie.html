@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-detail-banner" style="background-image: url('{{ url_for('static', filename='banners/' + movie.banner) }}');"></div>
+
+<div class="sf-detail-body">
+    <img class="sf-detail-poster" src="{{ url_for('static', filename='posters/' + movie.poster) }}"
+         alt="{{ movie.title }}" onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+
+    <div class="sf-detail-info">
+        <h1 class="sf-detail-title">{{ movie.title }}</h1>
+        <div class="sf-detail-meta">
+            <span><i class="fa-solid fa-star" style="color:#f1c40f;"></i> {{ "%.1f"|format(movie.rating) }}</span>
+            <span>{{ movie.year }}</span>
+            <span>{{ movie.duration }}</span>
+            <span>{{ movie.language }}</span>
+            <span class="badge bg-secondary">{{ movie.genre }}</span>
+        </div>
+        <p class="sf-detail-desc">{{ movie.description }}</p>
+
+        <div class="sf-detail-buttons">
+            <a href="{{ url_for('watch', movie_id=movie.id) }}" class="btn sf-btn sf-btn-primary">
+                <i class="fa-solid fa-play me-2"></i>Play
+            </a>
+
+            {% if current_user.is_authenticated %}
+                {% if in_watchlist %}
+                <form action="{{ url_for('remove_from_watchlist', movie_id=movie.id) }}" method="post" class="d-inline">
+                    <button type="submit" class="btn sf-btn sf-btn-outline sf-active">
+                        <i class="fa-solid fa-check me-2"></i>In Watchlist
+                    </button>
+                </form>
+                {% else %}
+                <form action="{{ url_for('add_to_watchlist', movie_id=movie.id) }}" method="post" class="d-inline">
+                    <button type="submit" class="btn sf-btn sf-btn-outline">
+                        <i class="fa-solid fa-plus me-2"></i>Watchlist
+                    </button>
+                </form>
+                {% endif %}
+
+                {% if is_favorite %}
+                <form action="{{ url_for('remove_from_favorites', movie_id=movie.id) }}" method="post" class="d-inline">
+                    <button type="submit" class="btn sf-btn sf-btn-outline sf-active">
+                        <i class="fa-solid fa-heart me-2"></i>Favorited
+                    </button>
+                </form>
+                {% else %}
+                <form action="{{ url_for('add_to_favorites', movie_id=movie.id) }}" method="post" class="d-inline">
+                    <button type="submit" class="btn sf-btn sf-btn-outline">
+                        <i class="fa-regular fa-heart me-2"></i>Favorite
+                    </button>
+                </form>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn sf-btn sf-btn-outline">
+                    <i class="fa-solid fa-plus me-2"></i>Watchlist
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if similar %}
+<div class="sf-similar-section">
+    <h2 class="sf-row-title" style="margin-left:0;">More Like This</h2>
+    <div class="sf-poster-grid" style="padding:0;">
+        {% for m in similar %}
+        <a href="{{ url_for('movie_detail', movie_id=m.id) }}" class="sf-poster-card text-decoration-none text-white">
+            <img src="{{ url_for('static', filename='posters/' + m.poster) }}" alt="{{ m.title }}"
+                 onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+            <div class="sf-poster-card-body">
+                <div class="sf-poster-card-title">{{ m.title }}</div>
+                <div class="sf-poster-card-meta">{{ m.year }} &bull; {{ m.genre }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

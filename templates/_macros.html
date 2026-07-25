@@ -1,0 +1,21 @@
+{% macro poster_grid(movies, empty_icon='fa-film', empty_text='Nothing here yet.') %}
+{% if movies %}
+<div class="sf-poster-grid">
+    {% for movie in movies %}
+    <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="sf-poster-card text-decoration-none text-white">
+        <img src="{{ url_for('static', filename='posters/' + movie.poster) }}" alt="{{ movie.title }}"
+             onerror="this.src='{{ url_for('static', filename='posters/placeholder_poster.svg') }}'">
+        <div class="sf-poster-card-body">
+            <div class="sf-poster-card-title">{{ movie.title }}</div>
+            <div class="sf-poster-card-meta">{{ movie.year }} &bull; {{ movie.genre }}</div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="sf-empty-state">
+    <i class="fa-solid {{ empty_icon }}"></i>
+    <p>{{ empty_text }}</p>
+</div>
+{% endif %}
+{% endmacro %}

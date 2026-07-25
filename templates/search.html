@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+{% block title %}Search — StreamFlix{% endblock %}
+
+{% block content %}
+<div class="sf-page-wrap">
+    {% if query %}
+        <h1 class="sf-page-title">Results for "{{ query }}"</h1>
+        {{ macros.poster_grid(results, 'fa-magnifying-glass', "No titles matched your search. Try a different title, genre, or language.") }}
+    {% else %}
+        <h1 class="sf-page-title">Search StreamFlix</h1>
+        <div class="sf-empty-state">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <p>Use the search bar above to find movies by title, genre, language, or category.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
